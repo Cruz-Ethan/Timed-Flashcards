@@ -28,7 +28,7 @@ function getRandomFlashcard() {
     for(let i = 1; i < errorRates.length; i++) {
         errorRates[i].cumulative = errorRates[i - 1].cumulative + errorRates[i].errorRate
     }
-    const sum = errorRates[errorRates.length - 1].cumulative
+    const sum = errorRates.at(-1).cumulative
 
     const random = Math.random() * sum
     const id = errorRates.find(item => item.cumulative >= random).id
