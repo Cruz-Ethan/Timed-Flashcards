@@ -49,6 +49,7 @@ startButton.addEventListener('click', () => {
     flashcard = setRandomFlashcard()
     startSection.classList.add('hidden')
     flashcardsSection.classList.remove('hidden')
+    answer.focus()
 })
 
 function setRandomFlashcard() {
