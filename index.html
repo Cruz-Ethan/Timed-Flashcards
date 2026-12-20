@@ -22,11 +22,16 @@
             <p class="text-lg">no flashcards to review</p>
             <button id="firstCard" class="text-lg bg-blue-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-blue-500 transition duration-200">add a card</button>
         </section>
+        <section id="startSection" class="flex flex-col items-center gap-3 bg-white shadow p-16 lg:p-32 rounded-lg hidden">
+            <p class="text-lg">ready?</p>
+            <button id="startButton" class="text-lg bg-blue-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-blue-500 transition duration-200">start</button>
+        </section>
         <section id="flashcards" class="flex flex-col items-center gap-3 bg-white shadow p-8 lg:p-32 rounded-lg hidden">
             <p id="front" class="text-lg">front</p>
             <p id="back" class="text-lg hidden">back</p>
             <input id="answer" type="text" class="border-2 rounded active:border-blue-200 px-3 py-1 disabled:border-slate-400">
             <button id="nextCard" class="text-lg bg-blue-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-blue-500 transition duration-200 hidden">next card</button>
+            <button id="deleteCard" class="text-lg bg-red-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-red-500 transition duration-200 hidden">delete</button>
         </section>
     </main>
 </body>

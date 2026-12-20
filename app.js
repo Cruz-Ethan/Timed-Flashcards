@@ -1,13 +1,14 @@
-import { flashcards, updateFlashcard } from "./flashcards.js"
+import { flashcards, updateFlashcard, deleteFlashcard } from "./flashcards.js"
 
 const noCardsSection = document.getElementById('noCards')
 const flashcardsSection = document.getElementById('flashcards')
+const startSection = document.getElementById('startSection')
 
 if(flashcards.length === 0) {
     noCardsSection.classList.remove('hidden')
 }
 else {
-    flashcardsSection.classList.remove('hidden')
+    startSection.classList.remove('hidden')
 }
 
 const firstCardButton = document.getElementById('firstCard')
@@ -39,8 +40,16 @@ const front = document.getElementById('front')
 const back = document.getElementById('back')
 const answer = document.getElementById('answer')
 const nextCardButton = document.getElementById('nextCard')
-let start;
-let flashcard = setRandomFlashcard()
+const deleteButton = document.getElementById('deleteCard')
+let start
+let flashcard
+
+const startButton = document.getElementById('startButton')
+startButton.addEventListener('click', () => {
+    flashcard = setRandomFlashcard()
+    startSection.classList.add('hidden')
+    flashcardsSection.classList.remove('hidden')
+})
 
 function setRandomFlashcard() {
     const flashcard = getRandomFlashcard()
@@ -56,6 +65,7 @@ answer.addEventListener('keypress', event => {
         answer.disabled = true
         back.classList.remove('hidden')
         nextCardButton.classList.remove('hidden')
+        deleteButton.classList.remove('hidden')
 
         const seconds = (Date.now() - start) / 1000
         updateFlashcard(flashcard.id, answer.value === flashcard.back ? Math.max(0, 1 - 5 / seconds) : 1)
@@ -71,6 +81,25 @@ nextCardButton.addEventListener('click', event => {
     answer.value = ''
     back.classList.add('hidden')
     nextCardButton.classList.add('hidden')
+    deleteButton.classList.add('hidden')
     flashcard = setRandomFlashcard()
     answer.focus()
+})
+
+deleteButton.addEventListener('click', event => {
+    event.preventDefault()
+    deleteFlashcard(flashcard.id)
+    if(flashcards.length === 0) {
+        flashcardsSection.classList.add('hidden')
+        noCardsSection.classList.remove('hidden')
+    }
+    else {
+        answer.disabled = false
+        answer.value = ''
+        back.classList.add('hidden')
+        nextCardButton.classList.add('hidden')
+        deleteButton.classList.add('hidden')
+        flashcard = setRandomFlashcard()
+        answer.focus()
+    }
 })

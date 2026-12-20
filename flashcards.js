@@ -34,3 +34,11 @@ export function updateFlashcard(id, miss) {
     flashcard.history.push(miss)
     localStorage.setItem('flashcards', JSON.stringify(flashcards))
 }
+
+export function deleteFlashcard(id) {
+    const index = flashcards.findIndex(item => item.id === id)
+    if(index !== -1) {
+        flashcards.splice(index, 1)
+        localStorage.setItem('flashcards', JSON.stringify(flashcards))
+    }
+}
