@@ -1,0 +1,36 @@
+function loadFlashcards() {
+    return JSON.parse(localStorage.getItem('flashcards') ?? '[]')
+}
+
+export const flashcards = loadFlashcards()
+
+export function addFlashcard(front, back) {
+    if(!front || !back) {
+        throw Error("front or back is missing")
+    }
+
+    if(flashcards.find(flashcard => flashcard.front === front)) {
+        throw Error("flashcard with same front")
+    }
+
+    const id = flashcards.length + 1
+    const flashcard = {
+        id,
+        front,
+        back,
+        miss: 5,
+        total: 5,
+        history: [1, 1, 1, 1, 1]
+    }
+    flashcards.push(flashcard)
+    localStorage.setItem('flashcards', JSON.stringify(flashcards))
+}
+
+export function updateFlashcard(id, miss) {
+    const flashcard = flashcards.find(item => item.id === id)
+    flashcard.miss += miss
+    flashcard.total += 1
+    flashcard.history.shift()
+    flashcard.history.push(miss)
+    localStorage.setItem('flashcards', JSON.stringify(flashcards))
+}
