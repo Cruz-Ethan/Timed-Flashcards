@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="test.js" type="module"></script>
+</head>
+<body class="flex flex-col h-screen">
+    <header class="px-4 py-3 shadow-lg shadow-slate-300 z-100 rounded-lg">
+        <nav class="">
+            <ul class="flex gap-2 items-center whitespace-nowrap">
+                <li class="flex-1"><a href="index.html" class="text-blue-400 font-semibold text-xl">flashcards</a></li>
+                <li><a class="lg:px-3 lg:py-2 rounded hover:bg-slate-100 hover:text-blue-400 cursor-pointer transition duration-200" href="test.html">test</a></li>
+                <li><a class="lg:px-3 lg:py-2 rounded hover:bg-slate-100 hover:text-blue-400 cursor-pointer transition duration-200" href="index.html">review</a></li>
+                <li><a class="lg:px-3 lg:py-2 rounded hover:bg-slate-100 hover:text-blue-400 cursor-pointer transition duration-200" href="add-card.html">add card</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main" class="bg-slate-100 flex-1 flex justify-center items-center">
+        <section id="noCards" class="flex flex-col items-center gap-3 bg-white shadow p-8 lg:p-32 rounded-lg hidden">
+            <p class="text-lg">no flashcards to review</p>
+            <button id="firstCard" class="text-lg bg-blue-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-blue-500 transition duration-200">add a card</button>
+        </section>
+        <section id="startSection" class="flex flex-col items-center gap-3 bg-white shadow p-16 lg:p-32 rounded-lg hidden">
+            <p class="text-lg">ready?</p>
+            <button id="startButton" class="text-lg bg-blue-400 text-white px-3 py-1 rounded cursor-pointer hover:bg-blue-500 transition duration-200">start</button>
+        </section>
+        <section id="flashcards" class="flex flex-col items-center gap-3 bg-white shadow p-8 lg:p-32 rounded-lg hidden">
+            <p id="front" class="text-lg">front</p>
+            <input id="answer" type="text" class="border-2 rounded active:border-blue-200 px-3 py-1">
+            <p id="wrongAnswer" class="border-1 border-red-500 rounded px-3 py-1 bg-red-100 text-red-500 hidden">wrong answer</p>
+        </section>
+        <section id="resultsSection" class="flex flex-col items-center gap-3 bg-white shadow p-8 lg:p-32 rounded-lg hidden">
+            <p id="time" class="text-lg">time</p>
+        </section>
+    </main>
+</body>
+</html>

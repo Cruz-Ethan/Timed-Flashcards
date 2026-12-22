@@ -1,0 +1,94 @@
+import { flashcards } from "./flashcards.js"
+
+const noCardsSection = document.getElementById('noCards')
+const flashcardsSection = document.getElementById('flashcards')
+const startSection = document.getElementById('startSection')
+const resultsSection = document.getElementById('resultsSection')
+
+if(flashcards.length === 0) {
+    noCardsSection.classList.remove('hidden')
+}
+else {
+    startSection.classList.remove('hidden')
+}
+
+const firstCardButton = document.getElementById('firstCard')
+firstCardButton.addEventListener('click', () => {
+    window.location.href = 'add-card.html'
+})
+
+function getRandomFlashcard() {
+    const random = Math.trunc(Math.random() * flashcards.length)
+    const flashcard = flashcards[random]
+    return flashcard
+}
+
+function formatTime(seconds) {
+    if(seconds < 60) {
+        return seconds
+    }
+
+    const minutes = Math.floor(seconds / 60)
+
+    if(minutes < 60) {
+        return `${minutes}:${seconds % 60}`
+    }
+
+    const hours = Math.floor(minutes / 60)
+
+    return `${hours}:${minutes % 60}:${seconds % 60}`
+}
+
+const front = document.getElementById('front')
+const answer = document.getElementById('answer')
+const time = document.getElementById('time')
+const wrongAnswer = document.getElementById('wrongAnswer')
+
+let round = 1
+let start
+let flashcard
+
+function setRandomFlashcard() {
+    const flashcard = getRandomFlashcard()
+    front.innerHTML = flashcard.front
+    return flashcard
+}
+
+const startButton = document.getElementById('startButton')
+startButton.addEventListener('click', () => {
+    flashcard = setRandomFlashcard()
+    startSection.classList.add('hidden')
+    flashcardsSection.classList.remove('hidden')
+    answer.focus()
+    start = Date.now() 
+})
+
+answer.addEventListener('keypress', event => {
+    event.preventDefault()
+    if(event.key != 'Enter') {
+        answer.value += event.key
+        return
+    }
+    
+    if(answer.value !== flashcard.back) {
+        wrongAnswer.classList.remove('hidden')
+        return
+    }
+
+    if(round === 20) {
+        const ms = Date.now() - start
+        const seconds = Math.round(ms / 100) / 10
+        const formattedTime = formatTime(seconds + 60)
+        time.innerHTML = `time: ${formattedTime}s`
+
+        resultsSection.classList.remove('hidden')
+        flashcardsSection.classList.add('hidden')
+        return
+    }
+
+    round += 1
+    wrongAnswer.classList.add('hidden')
+    flashcard = setRandomFlashcard()
+    answer.value = ''
+    answer.focus()
+})
