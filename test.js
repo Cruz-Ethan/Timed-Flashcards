@@ -43,8 +43,9 @@ const front = document.getElementById('front')
 const answer = document.getElementById('answer')
 const time = document.getElementById('time')
 const wrongAnswer = document.getElementById('wrongAnswer')
+const roundHTML = document.getElementById('round')
 
-let round = 1
+let round = 0
 let start
 let flashcard
 
@@ -54,13 +55,19 @@ function setRandomFlashcard() {
     return flashcard
 }
 
+function setRound() {
+    round += 1
+    roundHTML.innerHTML = `<span class='text-blue-500 font-semibold'>${round}</span> / 20`
+}
+
 const startButton = document.getElementById('startButton')
 startButton.addEventListener('click', () => {
     flashcard = setRandomFlashcard()
     startSection.classList.add('hidden')
     flashcardsSection.classList.remove('hidden')
     answer.focus()
-    start = Date.now() 
+    setRound()
+    start = Date.now()
 })
 
 answer.addEventListener('keypress', event => {
@@ -78,7 +85,7 @@ answer.addEventListener('keypress', event => {
     if(round === 20) {
         const ms = Date.now() - start
         const seconds = Math.round(ms / 100) / 10
-        const formattedTime = formatTime(seconds + 60)
+        const formattedTime = formatTime(seconds)
         time.innerHTML = `time: ${formattedTime}s`
 
         resultsSection.classList.remove('hidden')
@@ -86,7 +93,7 @@ answer.addEventListener('keypress', event => {
         return
     }
 
-    round += 1
+    setRound()
     wrongAnswer.classList.add('hidden')
     flashcard = setRandomFlashcard()
     answer.value = ''
