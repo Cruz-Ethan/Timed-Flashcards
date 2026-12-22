@@ -12,6 +12,7 @@ form.addEventListener('submit', event => {
         front.value = ''
         back.value = ''
         errorMessage.classList.add('hidden')
+        front.focus()
     }
     catch(error) {
         errorMessage.innerHTML = error.message
