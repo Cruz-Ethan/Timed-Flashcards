@@ -63,13 +63,18 @@ function setRandomFlashcard() {
 answer.addEventListener('keypress', event => {
     event.preventDefault()
     if(event.key === 'Enter') {
-        answer.disabled = true
-        back.classList.remove('hidden')
-        nextCardButton.classList.remove('hidden')
-        deleteButton.classList.remove('hidden')
-
         const seconds = (Date.now() - start) / 1000
         updateFlashcard(flashcard.id, answer.value === flashcard.back ? Math.max(0, 1 - 5 / seconds) : 1)
+
+        if(answer.value === flashcard.back) {
+            answer.value = ''
+            flashcard = setRandomFlashcard()
+        }
+        else {
+            answer.disabled = true
+            back.classList.remove('hidden')
+            nextCardButton.classList.remove('hidden')
+        }
     }
     else {
         answer.value += event.key
@@ -82,7 +87,6 @@ nextCardButton.addEventListener('click', event => {
     answer.value = ''
     back.classList.add('hidden')
     nextCardButton.classList.add('hidden')
-    deleteButton.classList.add('hidden')
     flashcard = setRandomFlashcard()
     answer.focus()
 })
@@ -99,7 +103,6 @@ deleteButton.addEventListener('click', event => {
         answer.value = ''
         back.classList.add('hidden')
         nextCardButton.classList.add('hidden')
-        deleteButton.classList.add('hidden')
         flashcard = setRandomFlashcard()
         answer.focus()
     }
