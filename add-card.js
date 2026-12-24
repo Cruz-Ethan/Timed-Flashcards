@@ -1,4 +1,4 @@
-import { addFlashcard, flashcards } from "./flashcards.js"
+import { addFlashcard } from "./flashcards.js"
 
 const form = document.getElementById('form')
 const front = document.getElementById('front')

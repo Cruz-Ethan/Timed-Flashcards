@@ -13,7 +13,7 @@ export function addFlashcard(front, back) {
         throw Error("flashcard with same front")
     }
 
-    const id = flashcards.at(-1).id + 1
+    const id = flashcards.length === 0 ? 1 : flashcards.at(-1).id + 1
     const flashcard = {
         id,
         front,
