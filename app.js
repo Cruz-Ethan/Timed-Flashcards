@@ -72,7 +72,7 @@ answer.addEventListener('keypress', event => {
     event.preventDefault()
     if(event.key === 'Enter') {
         const seconds = (Date.now() - start) / 1000
-        updateFlashcard(flashcard.id, answer.value === flashcard.back ? Math.max(0, 1 - 5 / seconds) : 1)
+        updateFlashcard(flashcard.id, answer.value === flashcard.back ? Math.max(0, 1 - 1 / seconds) : 1)
 
         if(answer.value === flashcard.back) {
             answer.value = ''

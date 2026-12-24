@@ -28,15 +28,16 @@ function formatTime(seconds) {
         return seconds
     }
 
+    seconds = Math.round(seconds)
     const minutes = Math.floor(seconds / 60)
 
     if(minutes < 60) {
-        return `${minutes}:${seconds % 60}`
+        return `${minutes}:${String(seconds % 60).padStart(2, '0')}`
     }
 
     const hours = Math.floor(minutes / 60)
 
-    return `${hours}:${minutes % 60}:${seconds % 60}`
+    return `${hours}:${String(minutes % 60).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 }
 
 const front = document.getElementById('front')
