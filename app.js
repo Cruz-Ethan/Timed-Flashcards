@@ -1,5 +1,7 @@
 import { flashcards, updateFlashcard, deleteFlashcard } from "./flashcards.js"
 
+const EPSILON = 0.1
+
 const noCardsSection = document.getElementById('noCards')
 const flashcardsSection = document.getElementById('flashcards')
 const startSection = document.getElementById('startSection')
@@ -17,6 +19,12 @@ firstCardButton.addEventListener('click', () => {
 })
 
 function getRandomFlashcard() {
+    let random = Math.random()
+    if(random < EPSILON) {
+        const index = Math.floor(Math.random() * flashcards.length)
+        return flashcards[index]
+    }
+
     const errorRates = flashcards.map(flashcard => {
         return {
             id: flashcard.id,
@@ -30,7 +38,7 @@ function getRandomFlashcard() {
     }
     const sum = errorRates.at(-1).cumulative
 
-    const random = Math.random() * sum
+    random = Math.random() * sum
     const id = errorRates.find(item => item.cumulative >= random).id
     const flashcard = flashcards.find(item => item.id === id)
     return flashcard
