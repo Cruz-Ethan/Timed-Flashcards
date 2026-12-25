@@ -18,8 +18,6 @@ export function addFlashcard(front, back) {
         id,
         front,
         back,
-        miss: 5,
-        total: 5,
         history: [1, 1, 1, 1, 1]
     }
     flashcards.push(flashcard)
@@ -28,8 +26,6 @@ export function addFlashcard(front, back) {
 
 export function updateFlashcard(id, miss) {
     const flashcard = flashcards.find(item => item.id === id)
-    flashcard.miss += miss
-    flashcard.total += 1
     flashcard.history.shift()
     flashcard.history.push(miss)
     localStorage.setItem('flashcards', JSON.stringify(flashcards))

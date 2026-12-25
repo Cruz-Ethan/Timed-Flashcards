@@ -28,7 +28,7 @@ function getRandomFlashcard() {
     const errorRates = flashcards.map(flashcard => {
         return {
             id: flashcard.id,
-            errorRate: (flashcard.miss / flashcard.total) + (flashcard.history.reduce((total, error) => total + error, 0) / 5)
+            errorRate: flashcard.history.reduce((total, error) => total + error, 0)
         }
     })
 
@@ -37,6 +37,18 @@ function getRandomFlashcard() {
         errorRates[i].cumulative = errorRates[i - 1].cumulative + errorRates[i].errorRate
     }
     const sum = errorRates.at(-1).cumulative
+
+    if(sum === 0) {
+        const index = Math.floor(Math.random() * flashcards.length)
+        return flashcards[index]
+    }
+
+    console.log(errorRates.map(errorRate => {
+        return {
+            id: errorRate.id,
+            errorRate: errorRate.errorRate / sum
+        }
+    }))
 
     random = Math.random() * sum
     const id = errorRates.find(item => item.cumulative >= random).id
