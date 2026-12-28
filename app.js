@@ -53,6 +53,7 @@ const front = document.getElementById('front')
 const back = document.getElementById('back')
 const answer = document.getElementById('answer')
 const nextCardButton = document.getElementById('nextCard')
+const updateButton = document.getElementById('updateCard')
 const deleteButton = document.getElementById('deleteCard')
 let start
 let flashcard
@@ -102,6 +103,11 @@ nextCardButton.addEventListener('click', event => {
     nextCardButton.classList.add('hidden')
     flashcard = setRandomFlashcard()
     answer.focus()
+})
+
+updateButton.addEventListener('click', event => {
+    event.preventDefault()
+    window.location.href = `./update-card.html?id=${flashcard.id}`
 })
 
 deleteButton.addEventListener('click', event => {

@@ -31,6 +31,22 @@ export function updateFlashcard(id, miss) {
     localStorage.setItem('flashcards', JSON.stringify(flashcards))
 }
 
+export function editFlashcard(id, front, back) {
+    if(!front || !back) {
+        throw Error("front or back is missing")
+    }
+
+    let flashcard = flashcards.find(flashcard => flashcard.front === front)
+    if(flashcard && flashcard.id !== id) {
+        throw Error("flashcard with same front")
+    }
+
+    flashcard = flashcards.find(item => item.id === id)
+    flashcard.front = front
+    flashcard.back = back
+    localStorage.setItem('flashcards', JSON.stringify(flashcards))
+}
+
 export function deleteFlashcard(id) {
     const index = flashcards.findIndex(item => item.id === id)
     if(index !== -1) {
