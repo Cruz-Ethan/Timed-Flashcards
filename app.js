@@ -43,13 +43,6 @@ function getRandomFlashcard() {
         return flashcards[index]
     }
 
-    console.log(errorRates.map(errorRate => {
-        return {
-            id: errorRate.id,
-            errorRate: errorRate.errorRate / sum
-        }
-    }))
-
     random = Math.random() * sum
     const id = errorRates.find(item => item.cumulative >= random).id
     const flashcard = flashcards.find(item => item.id === id)
